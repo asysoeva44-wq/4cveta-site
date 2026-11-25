@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4ЦВЕТА — рекламное агентство</title>
+<meta name="description" content="4ЦВЕТА — рекламное агентство в Феодосии: полиграфия, наружная реклама, сувениры с логотипом, сайты и чат-боты. Работаем с 2017 года по всему Восточному Крыму.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,400..800&display=swap">
+<style>
+/* Layout: тёмный «печатный цех» — графит, кисточные мазки и брызги CMYK из фирменного стиля, бородач-персонаж как лицо бренда; контент до 1200px */
+:root{
+  --c:#00AEEF; --m:#EC008C; --y:#FFE000; --ink:#16151A;
+  --bg:#0E0D12; --paper:#17161D; --raise:#1F1E27; --fg:#F5F3F8; --muted:#ABA7B6; --line:#2C2A36;
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --grad:linear-gradient(110deg,var(--c) 0%,var(--m) 33%,var(--y) 66%,var(--c) 100%);
+  --radius:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+img{max-width:100%;height:auto}
+h1,h2,h3,h4{margin:0;line-height:1.08;text-wrap:balance}
+.cond{font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.005em}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{position:relative;padding-block:clamp(56px,8vw,104px)}
+
+/* brush label (как плашки в презентации) */
+.brush{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:6px 26px 6px 18px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#16151A;isolation:isolate}
+.brush::before{content:"";position:absolute;inset:-6px -10px;z-index:-1;background:center/100% 100% no-repeat}
+.brush.y::before{background-image:url(img/brush-yellow.webp)}
+.brush.c::before{background-image:url(img/brush-cyan.webp)}
+.brush.m{color:#fff}.brush.m::before{background-image:url(img/brush-magenta.webp)}
+.sec-head{display:grid;gap:16px;max-width:760px;margin-bottom:clamp(28px,4vw,48px);justify-items:start}
+.sec-head h2{font-size:clamp(34px,5.6vw,64px)}
+.sec-head h2 .acc{font-style:italic;font-stretch:100%;font-weight:800;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s linear infinite;padding-right:.08em}
+.sec-head p{color:var(--muted);font-size:17px;max-width:62ch}
+.title-img{display:block;height:clamp(30px,4.6vw,52px);width:auto;max-width:100%}
+.underline{display:block;height:14px;width:min(320px,70%);background:url(img/line-cyan.webp) left center/100% 100% no-repeat}
+.underline.m{background-image:url(img/line-magenta.webp)}
+.underline.y{background-image:url(img/line-yellow.webp)}
+
+/* gradient sweep */
+@keyframes sweep{from{background-position:0% 50%}to{background-position:200% 50%}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-family:var(--font);font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,color .25s ease;isolation:isolate;overflow:hidden;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.btn-main{color:#fff;background:var(--m)}
+.btn-main::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);background-size:200% 100%;opacity:0;transition:opacity .35s ease}
+.btn-main:hover,.btn-main:focus-visible{color:#16151A;transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(236,0,140,.7)}
+.btn-main:hover::before,.btn-main:focus-visible::before{opacity:1;animation:sweep 1.6s linear infinite}
+.btn-ghost{color:var(--fg);background:transparent;box-shadow:inset 0 0 0 2px var(--fg)}
+.btn-ghost:hover,.btn-ghost:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:4px;flex:0 0 auto;text-decoration:none;perspective:500px}
+.logo-mark{position:relative;display:block;height:50px;aspect-ratio:415/366;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.logo-mark img{position:absolute;inset:0;width:100%;height:100%}
+.logo-mark .horse{transform-origin:55% 85%}
+.logo-word{display:block;height:40px;width:auto}
+/* перелив: градиент проходит только по силуэту картинки (маска = та же картинка) */
+.shine{position:relative;display:block}
+.shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 0%,transparent 35%,rgba(0,174,239,.85) 42%,rgba(255,255,255,.9) 48%,rgba(236,0,140,.85) 54%,rgba(255,224,0,.85) 60%,transparent 67%,transparent 100%);background-size:300% 100%;background-position:100% 0;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;opacity:0}
+.logo:hover .shine::after,.logo:focus-visible .shine::after{opacity:1;animation:shine 1.1s ease-out forwards}
+@keyframes shine{from{background-position:100% 0}to{background-position:0% 0}}
+.logo-mark.shine::after{-webkit-mask:url(img/logo-splash.webp) center/100% 100% no-repeat,url(img/logo-horse.webp) center/100% 100% no-repeat;mask:url(img/logo-splash.webp) center/100% 100% no-repeat,url(img/logo-horse.webp) center/100% 100% no-repeat}
+.logo-word-wrap{--mk:url(img/logo-word.webp);height:40px;aspect-ratio:645/315}
+.logo-word-wrap .logo-word{height:100%;width:100%}
+footer .logo-word-wrap{height:30px}
+footer .logo-mark{height:40px}footer .logo-word{height:30px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{position:relative;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;color:var(--fg)}
+.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:3px;background:var(--grad);background-size:200% 100%;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);animation:sweep 1.6s linear infinite}
+.top .btn{min-height:44px;padding:10px 18px;font-size:13px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.mnav{border-top:1px solid var(--line);background:var(--bg)}
+.mnav .wrap{display:grid;gap:2px;padding-block:10px 20px}
+.mnav a{text-decoration:none;font-weight:800;font-size:18px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.mnav .btn{margin-top:14px}
+@media (max-width:1000px){.nav,.top .btn-desk{display:none}.burger{display:inline-flex}}
+@media (max-width:400px){.logo-mark{height:42px}.logo-word-wrap{height:32px}}
+
+/* hero */
+.hero{overflow:hidden;padding-block:clamp(32px,6vw,80px) clamp(40px,6vw,80px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero-text{display:grid;gap:22px;min-width:0;justify-items:start}
+.hero h1{font-size:clamp(40px,7vw,88px);line-height:.98}
+.hero h1 .zam{display:block;margin-top:.12em}
+.hero h1 .zam img{display:block;height:clamp(64px,10vw,128px);width:auto;max-width:100%}
+.hero-lead{font-size:clamp(16px,1.9vw,19px);color:var(--muted);max-width:50ch}
+.hero-lead strong{color:var(--fg)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+.hero-art{position:relative;min-width:0;display:grid;place-items:end center;aspect-ratio:4/5;max-height:640px;width:100%}
+.hero-art .swirl{position:absolute;inset:-6% -10% -6% 0;width:auto;height:112%;max-width:none;object-fit:contain;justify-self:center;opacity:.95;pointer-events:none;animation:float 9s ease-in-out infinite;-webkit-mask-image:radial-gradient(ellipse 48% 48% at 50% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 48% 48% at 50% 50%,#000 35%,transparent 100%)}
+.hero-art .man-wrap{--mk:url(img/mascot-hero.webp);position:relative;height:100%;aspect-ratio:667/1000;max-width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.hero-art .man{display:block;height:100%;width:100%;object-fit:contain}
+.hero-art .man-wrap.shine::after{-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center bottom;mask-position:center bottom}
+.hero-art:hover .shine::after{opacity:1;animation:shine 1.4s ease-out forwards}
+/* кнопка «наверх» с лошадкой-фавиконкой */
+.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -8px rgba(0,0,0,.7);transition:transform .3s,opacity .3s;--mk:url(img/favicon-180.png)}
+.to-top img{display:block;width:100%;height:100%}
+.to-top:hover{transform:translateY(-3px)}
+.to-top:hover.shine::after{opacity:1;animation:shine 1s ease-out forwards}
+.to-top[hidden]{display:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(2deg)}}
+.frame{position:absolute;pointer-events:none;width:min(560px,60vw);height:auto;opacity:.9;z-index:0}
+.frame.tr{top:-40px;right:-60px;transform:scaleX(-1) rotate(180deg)}
+.frame.bl{bottom:-60px;left:-80px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-art{max-height:460px;aspect-ratio:auto;height:460px}.hero-art .swirl{inset:-4% 0;height:108%}}
+@media (max-width:420px){.hero-art{height:380px}}
+
+/* facts */
+.facts{padding-block:0;background:var(--paper);border-block:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fact{padding:26px 16px;display:grid;gap:2px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact strong{font-size:clamp(26px,3.4vw,38px);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1.05}
+.fact:nth-child(1) strong{color:var(--c)}.fact:nth-child(2) strong{color:var(--m)}.fact:nth-child(3) strong{color:var(--y)}
+.fact span{color:var(--muted);font-size:14px;font-weight:600}
+@media (max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.svc{position:relative;display:grid;gap:12px;align-content:start;padding:26px;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line);text-decoration:none;transition:transform .35s ease,box-shadow .35s ease;isolation:isolate;overflow:hidden;min-width:0}
+.svc::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;background:var(--grad);background-size:200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s ease;z-index:1;pointer-events:none}
+.svc:hover,.svc:focus-visible{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(0,0,0,.8)}
+.svc:hover::before,.svc:focus-visible::before{opacity:1;animation:sweep 2s linear infinite}
+.svc .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-size:22px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .from{font-weight:800;font-size:14px}
+.svc .from em{font-style:normal;color:var(--y)}
+.svc .go{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.svc .go svg{width:16px;height:16px;transition:transform .3s ease}
+.svc:hover .go svg{transform:translateX(4px)}
+.svc .peek{position:absolute;right:-14px;bottom:-18px;height:120px;width:auto;opacity:.16;z-index:-1;transition:opacity .35s,transform .35s;pointer-events:none}
+.svc:hover .peek{opacity:.32;transform:translateY(-6px)}
+
+/* prices */
+.prices{background:var(--paper)}
+.splat-div{display:block;width:100%;height:clamp(34px,6vw,84px);object-fit:fill;pointer-events:none;margin:0 0 clamp(24px,4vw,40px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:thin}
+.tab{flex:0 0 auto;font-family:var(--font);font-weight:800;font-size:14px;padding:12px 18px;min-height:46px;border-radius:999px;border:0;background:var(--raise);color:var(--fg);box-shadow:0 0 0 1px var(--line);cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .25s}
+.tab::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);background-size:200% 100%;opacity:0;transition:opacity .3s}
+.tab:hover::before{opacity:.35;animation:sweep 2s linear infinite}
+.tab[aria-selected="true"]{color:#16151A}
+.tab[aria-selected="true"]::before{opacity:1;animation:sweep 3s linear infinite}
+.panel{position:relative;background:var(--bg);border-radius:var(--radius);box-shadow:0 0 0 1px var(--line);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;min-width:0;overflow:hidden}
+.panel-body{display:grid;gap:18px;min-width:0}
+.panel .note{color:var(--muted);font-size:14px}
+.panel .pm{align-self:end;justify-self:center;height:340px;width:auto;max-width:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+@media (max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.panel .pm{display:none}}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:300px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--raise);font-weight:800}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.num{font-weight:800}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.two > div{display:grid;gap:10px;align-content:start;min-width:0}
+.two h4{font-size:15px;font-weight:800}
+
+/* digital */
+.digital .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.dig-text{display:grid;gap:18px;justify-items:start;min-width:0}
+.dig-text p{color:var(--muted);font-size:17px}
+.dig-list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.dig-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.dig-list li b{flex:0 0 12px;height:12px;border-radius:3px;margin-top:7px}
+.dig-art{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.dig-art img.shot{width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:transform .4s ease}
+.dig-art img.shot:hover{transform:scale(1.03) rotate(-.5deg)}
+.dig-art .shot.wide{grid-column:1/-1}
+.dig-art .man{position:absolute;right:-8px;bottom:-30px;height:62%;width:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));pointer-events:none}
+@media (max-width:860px){.digital .wrap{grid-template-columns:minmax(0,1fr)}.dig-art .man{height:48%}}
+
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.gitem{position:relative;aspect-ratio:3/2;max-width:100%;border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line);margin:0}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gitem:hover img{transform:scale(1.06)}
+.gitem figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg) 78%,transparent);font-weight:800;font-size:13px;backdrop-filter:blur(6px)}
+.ph{width:100%;height:100%;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:16px;color:var(--muted);font-weight:700;font-size:14px;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 80%,transparent) 14px 15px)}
+.ph .dots{display:flex;gap:5px}.ph .dots b{width:12px;height:12px;border-radius:3px}
+.gitem::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--grad);background-size:200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.gitem:hover::after{opacity:1;animation:sweep 2s linear infinite}
+.gal-note{margin-top:16px;color:var(--muted);font-size:14px}
+.sw-c{background:var(--c)}.sw-m{background:var(--m)}.sw-y{background:var(--y)}.sw-k{background:#fff}
+
+/* about */
+.about{overflow:hidden;background:var(--paper)}
+.about .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about .peg{position:absolute;right:-6%;top:6%;width:min(620px,60vw);opacity:.05;pointer-events:none;z-index:0}
+.about-text{display:grid;gap:18px;min-width:0;justify-items:start}
+.about-text p{font-size:17px;color:var(--muted)}
+.about-text p strong{color:var(--fg)}
+.big-year{font-weight:800;font-stretch:75%;font-size:clamp(96px,16vw,190px);line-height:.85;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 8s linear infinite}
+.about-text h2{font-size:clamp(28px,4vw,46px)}
+.values{display:grid;gap:12px;min-width:0}
+.value{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:var(--radius);background:var(--bg);box-shadow:0 0 0 1px var(--line);transition:transform .3s}
+.value:hover{transform:translateX(6px)}
+.value b{width:14px;height:14px;border-radius:4px;margin-top:6px}
+.value h3{font-size:18px;margin-bottom:4px}
+.value p{color:var(--muted);font-size:15px}
+@media (max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* order */
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(20px,4vw,48px);align-items:end}
+.order-main{min-width:0}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.step{display:grid;gap:8px;padding:24px;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.step .n{font-weight:800;font-stretch:75%;font-size:46px;line-height:1}
+.step:nth-child(1) .n{color:var(--c)}.step:nth-child(2) .n{color:var(--m)}.step:nth-child(3) .n{color:var(--y)}
+.step h3{font-size:20px}
+.step p{color:var(--muted);font-size:15px}
+.need{margin-top:18px;padding:16px 20px;border-radius:14px;background:color-mix(in srgb,var(--y) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--y) 35%,transparent);font-weight:600}
+.order .man{height:420px;width:auto;max-width:100%;justify-self:center;filter:drop-shadow(0 24px 34px rgba(0,0,0,.6))}
+@media (max-width:860px){.order .wrap{grid-template-columns:minmax(0,1fr)}.order .man{height:300px}}
+
+/* contacts */
+.contacts{background:var(--paper);overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:stretch}
+.phone-card{display:grid;gap:14px;align-content:center;justify-items:start;padding:clamp(24px,4vw,40px);border-radius:24px;background:var(--bg);box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden;isolation:isolate}
+.phone-card h3{font-size:clamp(24px,3vw,32px)}
+.phone-card p{color:var(--muted);max-width:44ch}
+.phone-card .phone{font-weight:700;font-size:clamp(19px,2.2vw,22px);text-decoration:none;color:var(--fg)}
+.phone-card{padding-bottom:calc(clamp(24px,4vw,40px) + 56px)}
+.phone-card .card-splat{position:absolute;left:0;right:0;bottom:6px;width:100%;height:56px;object-fit:fill;pointer-events:none;z-index:-1}
+.clist{display:grid;gap:10px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--line);min-width:0}
+.crow > div{min-width:0}
+.crow small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.crow span,.crow a.val{font-weight:700;font-size:16px;word-break:break-all;text-decoration:none}
+.copy{flex:0 0 auto;font-family:var(--font);font-weight:800;font-size:13px;padding:10px 14px;min-height:42px;border-radius:999px;border:0;cursor:pointer;background:var(--raise);color:var(--fg);position:relative;overflow:hidden;isolation:isolate}
+.copy::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);background-size:200% 100%;opacity:0;transition:opacity .3s}
+.copy:hover{color:#16151A}.copy:hover::before{opacity:1;animation:sweep 2s linear infinite}
+@media (max-width:860px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;font-weight:600}
+footer img{height:36px;width:auto}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="4ЦВЕТА — рекламное агентство, на главную"><span class="logo-mark shine"><img class="splash" src="img/logo-splash.webp" alt="" width="415" height="366"><img class="horse" src="img/logo-horse.webp" alt="" width="415" height="366"></span><span class="logo-word-wrap shine"><img class="logo-word" src="img/logo-word.webp" alt="4ЦВЕТА" width="645" height="315"></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#digital">Сайты и боты</a>
+      <a href="#gallery">Работы</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-main btn-desk" href="#contacts">Рассчитать заказ</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Открыть меню"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#digital">Сайты и боты</a>
+      <a href="#gallery">Работы</a>
+      <a href="#about">О нас</a>
+      <a href="#order">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn-main" href="#contacts">Рассчитать заказ</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="brush m">Рекламное агентство с 2017 года</span>
+        <h1 class="cond">Сделаем так,<br>чтобы вас <span class="zam"><img src="img/t-zametili.webp" alt="заметили" width="900" height="172"></span></h1>
+        <span class="underline y" aria-hidden="true"></span>
+        <p class="hero-lead"><strong>Полиграфия и наружная реклама, дизайн, сувениры и сайты.</strong> Печатаем, изготавливаем и монтируем для бизнеса Восточного Крыма.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#contacts">Рассчитать заказ</a>
+          <a class="btn btn-ghost" href="#prices">Смотреть цены</a>
+        </div>
+        <div class="chips" aria-label="География">
+          <span class="brush y">Феодосия · Керчь · Судак</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="swirl" src="img/swirl.webp" alt="" aria-hidden="true">
+        <span class="man-wrap shine"><img class="man" src="img/mascot-hero.webp" alt="Мастер «4ЦВЕТА» с цветовым веером и рулоном макетов" width="667" height="1000"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Коротко о нас">
+    <div class="wrap">
+      <div class="fact"><strong>с 2017</strong><span>работаем в Феодосии</span></div>
+      <div class="fact"><strong>6 направлений</strong><span>от визиток до чат-ботов</span></div>
+      <div class="fact"><strong>до 5 дней</strong><span>тиражи визиток от 1 000 шт.</span></div>
+      <div class="fact"><strong>своя мастерская</strong><span>световые короба и буквы</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="brush c">Что мы делаем</span>
+        <h2 class="cond">Всё, чтобы вас было <span class="acc">видно</span></h2>
+        <p>С улицы, в руках и в интернете. Подбираем материал и формат, делаем макет, печатаем и монтируем.</p>
+      </div>
+      <div class="svc-grid">
+        <a class="svc" href="#prices" data-tab="cards">
+          <span class="ic sw-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h4"/></svg></span>
+          <h3 class="cond">Цифровая печать</h3>
+          <p>Визитки 4+4 на бумаге 300 г/м² с ламинацией, листовки, печать на листах SRA3.</p>
+          <span class="from">Визитки — от <em>750 ₽</em> за 100 шт.</span>
+          <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <img class="peek" src="img/mascot-cards.webp" alt="" aria-hidden="true">
+        </a>
+        <a class="svc" href="#prices" data-tab="banners">
+          <span class="ic sw-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4z"/><path d="M8 15v4M16 15v4"/></svg></span>
+          <h3 class="cond">Широкоформатная печать</h3>
+          <p>Баннеры ламинированные, литые и перфорированные, блюбэк, сити-постеры, холст.</p>
+          <span class="from">Баннер — от <em>850 ₽/м²</em></span>
+          <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <img class="peek" src="img/mascot-banner.webp" alt="" aria-hidden="true">
+        </a>
+        <a class="svc" href="#prices" data-tab="films">
+          <span class="ic" style="background:var(--y);color:#16151A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h10v13H7a3 3 0 0 0-3 3z"/><path d="M4 20V7"/></svg></span>
+          <h3 class="cond">Плёнки и оклейка</h3>
+          <p>Oracal с печатью и без, перфорированная, зеркальная, светоотражающая плёнка, плоттерная резка.</p>
+          <span class="from">Oracal — от <em>720 ₽/м²</em></span>
+          <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <img class="peek" src="img/mascot-film.webp" alt="" aria-hidden="true">
+        </a>
+        <a class="svc" href="#prices" data-tab="outdoor">
+          <span class="ic" style="background:#fff;color:#16151A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5"/><rect x="5" y="9" width="14" height="6" rx="1"/><path d="M8 15v5M16 15v5"/></svg></span>
+          <h3 class="cond">Наружная реклама</h3>
+          <p>Световые короба, объёмные буквы, таблички, штендеры, пресс-воллы. Изготавливаем и монтируем.</p>
+          <span class="from">Световой короб — от <em>17 000 ₽</em></span>
+          <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <img class="peek" src="img/mascot-letter.webp" alt="" aria-hidden="true">
+        </a>
+        <a class="svc" href="#contacts">
+          <span class="ic" style="background:linear-gradient(135deg,var(--c),var(--m))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg></span>
+          <h3 class="cond">Сувениры с логотипом</h3>
+          <p>Блокноты, кружки, ручки и другая продукция с фирменной символикой для клиентов и команды.</p>
+          <span class="from">Расчёт по тиражу</span>
+          <span class="go">Запросить расчёт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <img class="peek" src="img/mascot-tablet.webp" alt="" aria-hidden="true">
+        </a>
+        <a class="svc" href="#digital">
+          <span class="ic" style="background:linear-gradient(135deg,var(--m),var(--y))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 10l2 2-2 2M13 14h3"/></svg></span>
+          <h3 class="cond">Сайты и чат-боты</h3>
+          <p>Лендинги и сайты компаний, интернет-магазины, чат-боты и ИИ-ассистенты, которые отвечают клиентам даже ночью.</p>
+          <span class="from">Расчёт по задаче</span>
+          <span class="go">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <img class="peek" src="img/mascot-laptop.webp" alt="" aria-hidden="true">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="wrap">
+      <img class="splat-div" src="img/splat-magenta.webp" alt="" aria-hidden="true">
+      <div class="sec-head">
+        <span class="brush y">Цены</span>
+        <h2 class="cond">Наши <span class="acc">цены</span></h2>
+        <p>Цены в рублях. Точную стоимость считаем под ваш макет, материал и тираж.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Разделы прайса">
+        <button class="tab" role="tab" id="t-cards" aria-controls="p-cards" aria-selected="true">Визитки и SRA3</button>
+        <button class="tab" role="tab" id="t-flyers" aria-controls="p-flyers" aria-selected="false">Листовки</button>
+        <button class="tab" role="tab" id="t-banners" aria-controls="p-banners" aria-selected="false">Баннеры и постеры</button>
+        <button class="tab" role="tab" id="t-films" aria-controls="p-films" aria-selected="false">Плёнки и обработка</button>
+        <button class="tab" role="tab" id="t-outdoor" aria-controls="p-outdoor" aria-selected="false">Готовые изделия</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-cards" aria-labelledby="t-cards">
+        <div class="panel-body">
+          <img class="title-img" src="img/t-cards.webp" alt="Визитки и печать SRA3" width="900" height="84">
+          <div class="two">
+            <div>
+              <h4>Визитки 4+4, бумага 300 г/м²</h4>
+              <div class="tbl-wrap"><table>
+                <thead><tr><th>Тираж</th><th class="num">Цена</th></tr></thead>
+                <tbody>
+                  <tr><td>100 шт.</td><td class="num">750</td></tr>
+                  <tr><td>500 шт.</td><td class="num">4 200</td></tr>
+                  <tr><td>1 000 шт.</td><td class="num">1 450</td></tr>
+                  <tr><td>2 000 шт.</td><td class="num">1 950</td></tr>
+                  <tr><td>5 000 шт.</td><td class="num">6 800</td></tr>
+                </tbody>
+              </table></div>
+              <p class="note">Тиражи 1 000, 2 000 и 5 000 шт. изготовим до 5 рабочих дней. В цену входит ламинация с одной стороны. Дизайнерский картон и дополнительную ламинацию рассчитываем отдельно.</p>
+            </div>
+            <div>
+              <h4>SRA3 (320 × 450 мм), бумага 115 г/м², за лист</h4>
+              <div class="tbl-wrap"><table>
+                <thead><tr><th>Тираж</th><th class="num">4+0</th><th class="num">4+4</th></tr></thead>
+                <tbody>
+                  <tr><td>До 50 листов</td><td class="num">60</td><td class="num">90</td></tr>
+                  <tr><td>50–100 листов</td><td class="num">55</td><td class="num">85</td></tr>
+                  <tr><td>Свыше 100 листов</td><td class="num">50</td><td class="num">80</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+        </div>
+        <img class="pm" src="img/mascot-cards.webp" alt="" aria-hidden="true">
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-flyers" aria-labelledby="t-flyers" hidden>
+        <div class="panel-body">
+          <img class="title-img" src="img/t-flyers.webp" alt="Листовки" width="772" height="145">
+          <p class="note">Бумага 130 г/м². Цены в рублях за тираж.</p>
+          <div class="two">
+            <div>
+              <h4>Односторонняя печать (4+0)</h4>
+              <div class="tbl-wrap"><table>
+                <thead><tr><th>Формат</th><th class="num">100 шт.</th><th class="num">300 шт.</th></tr></thead>
+                <tbody>
+                  <tr><td>А3</td><td class="num">5 500</td><td class="num">14 200</td></tr>
+                  <tr><td>А4</td><td class="num">3 350</td><td class="num">7 900</td></tr>
+                  <tr><td>А5</td><td class="num">1 600</td><td class="num">3 750</td></tr>
+                  <tr><td>А6</td><td class="num">1 250</td><td class="num">2 250</td></tr>
+                  <tr><td>Евро</td><td class="num">1 350</td><td class="num">2 600</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div>
+              <h4>Двусторонняя печать (4+4)</h4>
+              <div class="tbl-wrap"><table>
+                <thead><tr><th>Формат</th><th class="num">100 шт.</th><th class="num">300 шт.</th></tr></thead>
+                <tbody>
+                  <tr><td>А3</td><td class="num">8 750</td><td class="num">21 800</td></tr>
+                  <tr><td>А4</td><td class="num">4 500</td><td class="num">12 800</td></tr>
+                  <tr><td>А5</td><td class="num">2 750</td><td class="num">6 650</td></tr>
+                  <tr><td>А6</td><td class="num">2 250</td><td class="num">5 850</td></tr>
+                  <tr><td>Евро</td><td class="num">2 250</td><td class="num">4 600</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+        </div>
+        <img class="pm" src="img/mascot-tablet.webp" alt="" aria-hidden="true">
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-banners" aria-labelledby="t-banners" hidden>
+        <div class="panel-body">
+          <img class="title-img" src="img/t-banners.webp" alt="Баннеры и постеры" width="900" height="91">
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Материал или работа</th><th class="num">Цена</th></tr></thead>
+            <tbody>
+              <tr><td>Ламинированный баннер 440 г/м², с печатью</td><td class="num">850 / м²</td></tr>
+              <tr><td>Литой баннер 510 г/м², с печатью</td><td class="num">950 / м²</td></tr>
+              <tr><td>Перфорированный баннер</td><td class="num">950 / м²</td></tr>
+              <tr><td>Блюбэк</td><td class="num">650 / м²</td></tr>
+              <tr><td>Борд 6 × 3 м</td><td class="num">850 / шт.</td></tr>
+              <tr><td>Сити-бумага</td><td class="num">800 / м²</td></tr>
+              <tr><td>Ситилайт-постер 1 200 × 1 800 мм</td><td class="num">1 400 / шт.</td></tr>
+              <tr><td>Холст с печатью, без подрамника</td><td class="num">4 250 / м²</td></tr>
+              <tr><td>Подгиб баннера</td><td class="num">80 / пог. м</td></tr>
+              <tr><td>Пропайка баннера</td><td class="num">100 / пог. м</td></tr>
+              <tr><td>Люверс</td><td class="num">25 / шт.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <img class="pm" src="img/mascot-banner.webp" alt="" aria-hidden="true">
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-films" aria-labelledby="t-films" hidden>
+        <div class="panel-body">
+          <img class="title-img" src="img/t-films.webp" alt="Плёнки и обработка" width="900" height="104">
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Материал или работа</th><th class="num">Цена</th></tr></thead>
+            <tbody>
+              <tr><td>Oracal прозрачный матовый, без печати</td><td class="num">720 / м²</td></tr>
+              <tr><td>Oracal прозрачный матовый, с печатью</td><td class="num">950 / м²</td></tr>
+              <tr><td>Oracal цветной, серия 641</td><td class="num">1 100 / м²</td></tr>
+              <tr><td>Oracal цветной, серия 8500</td><td class="num">2 200 / м²</td></tr>
+              <tr><td>Перфорированная плёнка с печатью</td><td class="num">1 250 / м²</td></tr>
+              <tr><td>Плёнка blackout с печатью</td><td class="num">1 050 / м²</td></tr>
+              <tr><td>Светонакопительная плёнка</td><td class="num">5 850 / м²</td></tr>
+              <tr><td>Цветная светоотражающая плёнка</td><td class="num">4 150 / м²</td></tr>
+              <tr><td>Зеркальная плёнка, золото / серебро / бронза</td><td class="num">1 700 / м²</td></tr>
+              <tr><td>Ламинирование Oracal</td><td class="num">500 / м²</td></tr>
+              <tr><td>Oracal с контурной подрезкой</td><td class="num">1 650 / м²</td></tr>
+              <tr><td>Oracal, подрезка, выборка и монтажка</td><td class="num">2 250 / м²</td></tr>
+              <tr><td>Плоттерная подрезка на материале клиента</td><td class="num">500 / м²</td></tr>
+              <tr><td>Oracal с ламинацией на ПВХ 3 мм</td><td class="num">3 600 / м²</td></tr>
+              <tr><td>Oracal с ламинацией на композите</td><td class="num">5 700 / м²</td></tr>
+              <tr><td>Лазерная резка / фрезеровка</td><td class="num">150 / пог. м</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <img class="pm" src="img/mascot-film.webp" alt="" aria-hidden="true">
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-outdoor" aria-labelledby="t-outdoor" hidden>
+        <div class="panel-body">
+          <img class="title-img" src="img/t-outdoor.webp" alt="Готовые изделия" width="900" height="108">
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Изделие</th><th class="num">Цена</th></tr></thead>
+            <tbody>
+              <tr><td>Табличка из пластика, А3 / А4</td><td class="num">350 / 550</td></tr>
+              <tr><td>Штендер-стойка, 0,6 × 0,9 м</td><td class="num">от 2 800</td></tr>
+              <tr><td>Штендер ветроустойчивый, 0,6 × 0,9 м</td><td class="num">от 4 200</td></tr>
+              <tr><td>Световой короб фигурный</td><td class="num">от 17 000</td></tr>
+              <tr><td>Объёмные световые буквы</td><td class="num">от 95 / см</td></tr>
+              <tr><td>Объёмные несветовые буквы</td><td class="num">от 75 / см</td></tr>
+              <tr><td>Пресс-волл 3 × 2 м, с баннером</td><td class="num">от 5 500</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Объёмные буквы рассчитываем за сантиметр высоты.</p>
+        </div>
+        <img class="pm" src="img/mascot-letter.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <section id="digital" class="digital">
+    <div class="wrap">
+      <div class="dig-text">
+        <span class="brush m">Новое направление</span>
+        <img class="title-img" src="img/t-sites.webp" alt="Сайты и чат-боты" width="900" height="111">
+        <p>Вывеска приводит людей с улицы, а сайт и чат-бот — из интернета. Делаем их под задачу бизнеса и связываем с вашей рекламой.</p>
+        <ul class="dig-list">
+          <li><b class="sw-c"></b>Лендинги и сайты компаний</li>
+          <li><b class="sw-m"></b>Интернет-магазины</li>
+          <li><b class="sw-y"></b>Чат-боты и ИИ-ассистенты, которые отвечают клиентам 24/7</li>
+          <li><b class="sw-k"></b>Сайт гостевого дома с онлайн-бронированием к сезону</li>
+        </ul>
+        <a class="btn btn-main" href="#contacts">Обсудить проект</a>
+      </div>
+      <div class="dig-art">
+        <img class="shot wide" src="img/sites.webp" alt="Пример сайта для бизнеса" width="900" height="532">
+        <img class="shot" src="img/chatbot.webp" alt="Пример чат-бота для бизнеса" width="900" height="532">
+        <img class="shot" src="img/souvenirs.webp" alt="Сувениры с логотипом" width="900" height="537">
+        <img class="man" src="img/mascot-laptop.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="prices">
+    <div class="wrap">
+      <img class="splat-div" src="img/splat-cyan.webp" alt="" aria-hidden="true">
+      <div class="sec-head">
+        <span class="brush c">Наши работы</span>
+        <h2 class="cond">Сделано <span class="acc">«4ЦВЕТА»</span></h2>
+        <p>Вывески, печать и оформление для бизнеса Восточного Крыма. Раздел пополняется.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр работ">
+        <button class="tab" data-f="all" aria-selected="true">Все</button>
+        <button class="tab" data-f="signs" aria-selected="false">Вывески</button>
+        <button class="tab" data-f="print" aria-selected="false">Печать</button>
+        <button class="tab" data-f="films" aria-selected="false">Оклейка</button>
+        <button class="tab" data-f="souvenirs" aria-selected="false">Сувениры</button>
+        <button class="tab" data-f="digital" aria-selected="false">Сайты</button>
+      </div>
+      <div class="gal" id="gal"></div>
+      <p class="gal-note">Хотите увидеть похожие работы под вашу задачу? Напишите нам, пришлём примеры.</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <img class="peg" src="img/pegasus-white.webp" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="about-text">
+        <span class="brush y">О компании</span>
+        <div class="big-year" aria-hidden="true">2017</div>
+        <h2 class="cond">Четыре цвета, из которых складывается любая картинка</h2>
+        <p>Агентство «4ЦВЕТА» работает в Феодосии <strong>с 2017 года</strong>. Название — отсылка к четырём краскам полноцветной печати: голубой, пурпурной, жёлтой и чёрной. Из них рождается любое изображение, от визитки до баннера на фасаде.</p>
+        <p>За эти годы мы сделали вывески, баннеры и полиграфию для магазинов, кафе, салонов красоты, гостиниц и мастеров <strong>по всему Восточному Крыму</strong>: в Феодосии, Керчи, Судаке и Кировском районе.</p>
+        <p>Световые короба и объёмные буквы изготавливаем <strong>в своей мастерской</strong>, поэтому сами отвечаем за качество и сроки. А теперь делаем и сайты с чат-ботами, чтобы вас было видно не только с улицы, но и в интернете.</p>
+      </div>
+      <div class="values">
+        <div class="value"><b class="sw-c"></b><div><h3 class="cond">Под ключ</h3><p>Макет, печать, изготовление и монтаж в одном месте. Не нужно искать трёх подрядчиков.</p></div></div>
+        <div class="value"><b class="sw-m"></b><div><h3 class="cond">Своя мастерская</h3><p>Световые короба и объёмные буквы делаем сами и контролируем каждый этап.</p></div></div>
+        <div class="value"><b class="sw-y"></b><div><h3 class="cond">Понятные цены</h3><p>Публикуем прайс и считаем стоимость до начала работ. Без сюрпризов в конце.</p></div></div>
+        <div class="value"><b class="sw-k"></b><div><h3 class="cond">От улицы до интернета</h3><p>Вывеска привлекает прохожих, сайт и чат-бот принимают заявки круглосуточно.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <div class="order-main">
+        <div class="sec-head">
+          <span class="brush m">Как заказать</span>
+          <img class="title-img" src="img/t-order.webp" alt="Расчёт вашего заказа" width="900" height="94">
+          <p>Сообщите, что нужно изготовить, и мы рассчитаем стоимость.</p>
+        </div>
+        <div class="step-grid">
+          <div class="step"><span class="n">01</span><h3 class="cond">Обсуждаем задачу</h3><p>Подбираем материал и формат.</p></div>
+          <div class="step"><span class="n">02</span><h3 class="cond">Согласуем заказ</h3><p>Уточняем макет, стоимость и сроки.</p></div>
+          <div class="step"><span class="n">03</span><h3 class="cond">Изготавливаем</h3><p>Сообщаем, когда заказ готов.</p></div>
+        </div>
+        <p class="need">Для печати укажите формат и тираж, для вывески пришлите размеры и фото фасада.</p>
+      </div>
+      <img class="man" src="img/mascot-welcome.webp" alt="Мастер «4ЦВЕТА» приглашает обсудить заказ" width="351" height="640">
+    </div>
+  </section>
+
+  <section id="contacts" class="contacts">
+    <div class="wrap">
+      <img class="splat-div" src="img/splat-yellow.webp" alt="" aria-hidden="true">
+      <div class="sec-head">
+        <span class="brush c">Контакты</span>
+        <h2 class="cond">Позвоните <span class="acc">или напишите</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="phone-card">
+          <img class="card-splat" src="img/splat-magenta.webp" alt="" aria-hidden="true">
+          <h3 class="cond">Расскажите о задаче</h3>
+          <p>Для печати укажите формат и тираж, для вывески пришлите размеры и фото фасада. Посчитаем стоимость и сроки.</p>
+          <a class="phone" href="tel:+79175622333">+7 917 562-23-33</a>
+          <button class="btn btn-main" type="button" data-copy="+7 917 562-23-33">Скопировать номер</button>
+          <p>Феодосия, Галерейная ул., 15</p>
+        </div>
+        <div class="clist">
+          <div class="crow"><div><small>Почта</small><span>fourcolors@mail.ru</span></div><button class="copy" type="button" data-copy="fourcolors@mail.ru">Копировать</button></div>
+          <div class="crow"><div><small>ВКонтакте</small><a class="val" href="https://vk.ru/4colors_crimea" target="_blank" rel="noopener">vk.ru/4colors_crimea</a></div><button class="copy" type="button" data-copy="vk.ru/4colors_crimea">Копировать</button></div>
+          <div class="crow"><div><small>Telegram-бот</small><a class="val" href="https://t.me/fourcolorsbot_bot" target="_blank" rel="noopener">@fourcolorsbot_bot</a></div><button class="copy" type="button" data-copy="@fourcolorsbot_bot">Копировать</button></div>
+          <div class="crow"><div><small>Работаем</small><span>Феодосия, Керчь, Судак, Кировский район</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="4ЦВЕТА, наверх"><span class="logo-mark shine"><img class="splash" src="img/logo-splash.webp" alt="" width="415" height="366"><img class="horse" src="img/logo-horse.webp" alt="" width="415" height="366"></span><span class="logo-word-wrap shine"><img class="logo-word" src="img/logo-word.webp" alt="4ЦВЕТА" width="645" height="315"></span></a>
+    <span>© 2017–2026 «4ЦВЕТА», рекламное агентство · Феодосия</span>
+  </div>
+</footer>
+
+<a class="to-top shine" id="toTop" href="#top" aria-label="Наверх" hidden><img src="img/favicon-180.png" alt="" width="180" height="180"></a>
+<script>
+(function(){
+  var tt=document.getElementById('toTop');
+  function onScroll(){tt.hidden=window.scrollY<600}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var b=document.getElementById('burger'), m=document.getElementById('mnav');
+  function closeMenu(){m.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Открыть меню')}
+  b.addEventListener('click',function(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
+  window.addEventListener('resize',function(){if(window.innerWidth>1000)closeMenu()});
+
+  var tabs=[].slice.call(document.querySelectorAll('#prices .tab'));
+  function show(id){tabs.forEach(function(t){var on=t.id==='t-'+id;t.setAttribute('aria-selected',String(on));document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id.slice(2))})});
+  document.querySelectorAll('.svc[data-tab]').forEach(function(c){c.addEventListener('click',function(){show(c.dataset.tab)})});
+
+  // Галерея: добавляйте работы в WORKS — {src:'img/файл.webp', title:'Подпись', cat:'signs|print|films|souvenirs|digital'}
+  var WORKS=[
+    {src:'img/work-grif.webp',title:'Вывеска на фасаде, GRIF.PRO',cat:'signs'},
+    {src:'img/work-produkty.webp',title:'Объёмные световые буквы «ПРОДУКТЫ»',cat:'signs'},
+    {src:'img/souvenirs.webp',title:'Сувениры с логотипом',cat:'souvenirs'},
+    {src:'img/sites.webp',title:'Сайт для бизнеса',cat:'digital'},
+    {title:'Баннер для фасада',cat:'print'},{title:'Визитки и листовки',cat:'print'},
+    {title:'Оклейка витрины',cat:'films'},{title:'Световой короб',cat:'signs'}
+  ];
+  var gal=document.getElementById('gal');
+  var dots='<span class="dots"><b class="sw-c"></b><b class="sw-m"></b><b class="sw-y"></b><b class="sw-k"></b></span>';
+  function render(f){
+    var list=WORKS.filter(function(w){return f==='all'||w.cat===f});
+    gal.innerHTML=list.map(function(w){
+      return '<figure class="gitem">'+(w.src?'<img src="'+w.src+'" alt="'+w.title+'" loading="lazy">':'<div class="ph">'+dots+'<span>Фото скоро</span></div>')+'<figcaption>'+w.title+'</figcaption></figure>';
+    }).join('')||'<p class="gal-note">В этой категории пока нет работ.</p>';
+  }
+  var fb=[].slice.call(document.querySelectorAll('.filters .tab'));
+  fb.forEach(function(x){x.addEventListener('click',function(){fb.forEach(function(y){y.setAttribute('aria-selected',String(y===x))});render(x.dataset.f)})});
+  render('all');
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var txt=btn.dataset.copy, old=btn.textContent;
+      function done(){btn.textContent='Скопировано';setTimeout(function(){btn.textContent=old},1600)}
+      function sel(){var host=btn.closest('.crow')||btn.closest('.phone-card');var s=host&&host.querySelector('span,a.val,.phone');if(s){var r=document.createRange();r.selectNodeContents(s);var g=getSelection();g.removeAllRanges();g.addRange(r);btn.textContent='Выделено, скопируйте'}}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel)}else{sel()}
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
