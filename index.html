@@ -261,6 +261,45 @@ tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 .gitem::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--grad);background-size:200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
 .gitem:hover::after{opacity:1;animation:sweep 2s linear infinite}
 .gal-note{margin-top:16px;color:var(--muted);font-size:14px}
+/* gallery: плитки направлений (первый уровень) */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cats[hidden],.gwrap[hidden]{display:none}
+@media (max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cat{position:relative;display:grid;gap:12px;align-content:start;justify-items:start;min-height:180px;padding:22px;border:0;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line);color:var(--fg);font:inherit;text-align:left;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .35s ease,box-shadow .35s ease}
+.cat::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;background:var(--grad);background-size:200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s ease;z-index:1;pointer-events:none}
+.cat:hover,.cat:focus-visible{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(0,0,0,.8)}
+.cat:hover::before,.cat:focus-visible::before{opacity:1;animation:sweep 2s linear infinite}
+.cat-splat{position:absolute;right:-30px;bottom:-24px;width:170px;height:auto;opacity:.18;z-index:-1;transform:rotate(-12deg);transition:opacity .35s,transform .35s;pointer-events:none}
+.cat:hover .cat-splat{opacity:.35;transform:rotate(-6deg) scale(1.05)}
+.cat-ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+.cat-ic svg{width:30px;height:30px}
+.cat-t{font-size:20px;line-height:1.1}
+.cat-n{margin-top:auto;color:var(--muted);font-weight:700;font-size:14px}
+.cat:hover .cat-n{color:var(--fg)}
+@media (max-width:560px){.cat{min-height:150px;padding:16px;gap:10px}.cat-ic{width:48px;height:48px;border-radius:13px}.cat-ic svg{width:25px;height:25px}.cat-t{font-size:16px}.cat-n{font-size:13px}.cat-splat{width:120px}}
+/* gallery: второй уровень */
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:18px}
+.ghead h3{font-size:clamp(22px,3vw,32px)}
+.gback{min-height:44px;padding:10px 18px;font-size:13px}
+/* gallery: карточки работ и просмотр фото */
+button.gitem{display:block;width:100%;padding:0;border:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.gitem .gcap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg) 80%,transparent);font-weight:800;font-size:13px;line-height:1.3;backdrop-filter:blur(6px)}
+.gitem .gcount{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;background:var(--m);color:#fff;font-weight:800;font-size:12px}
+.gal-more-wrap{display:flex;justify-content:center;margin-top:18px}
+.gal-more-wrap [hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,12,.94);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb-stage{position:absolute;inset:56px 64px 64px;display:flex;align-items:center;justify-content:center}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-btn:hover{background:var(--m)}
+.lb-close{top:calc(10px + env(safe-area-inset-top,0px));right:12px;font-size:20px}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+.lb.single .lb-prev,.lb.single .lb-next{display:none}
+#lbNum{white-space:nowrap}
+.lb-bar{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;color:#fff;font-weight:700;font-size:14px}
+@media (max-width:700px){.lb-stage{inset:60px 8px 64px}.lb-prev,.lb-next{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:none;width:44px;height:44px}.lb-prev{left:auto;right:64px}.lb-bar{right:120px}}
 .sw-c{background:var(--c)}.sw-m{background:var(--m)}.sw-y{background:var(--y)}.sw-k{background:#fff}
 
 /* about */
@@ -727,18 +766,17 @@ footer img{height:36px;width:auto}
       <div class="sec-head">
         <span class="brush c">Наши работы</span>
         <h2 class="cond">Сделано <span class="acc">«4ЦВЕТА»</span></h2>
-        <p>Вывески, печать и оформление для бизнеса Восточного Крыма. Раздел пополняется.</p>
+        <p>Вывески, оклейка авто и витрин, оформление музеев и печать для бизнеса Восточного Крыма. Все фото наших работ.</p>
       </div>
-      <div class="filters" role="group" aria-label="Фильтр работ">
-        <button class="tab" data-f="all" aria-selected="true">Все</button>
-        <button class="tab" data-f="signs" aria-selected="false">Вывески</button>
-        <button class="tab" data-f="print" aria-selected="false">Печать</button>
-        <button class="tab" data-f="films" aria-selected="false">Оклейка</button>
-        <button class="tab" data-f="souvenirs" aria-selected="false">Сувениры</button>
-        <button class="tab" data-f="digital" aria-selected="false">Сайты</button>
+      <div class="cats" id="cats" role="list"></div>
+      <div class="gwrap" id="gwrap" hidden>
+        <div class="ghead">
+          <button class="btn btn-ghost gback" type="button" id="gBack">← Все направления</button>
+          <h3 class="cond" id="gTitle"></h3>
+        </div>
+        <div class="gal" id="gal"></div>
       </div>
-      <div class="gal" id="gal"></div>
-      <p class="gal-note">Хотите увидеть похожие работы под вашу задачу? Напишите нам, пришлём примеры.</p>
+      <p class="gal-note">Выберите направление, затем работу: откроются все её фото. Хотите похожее для своего бизнеса? Пришлите фото фасада, сделаем бесплатный эскиз.</p>
     </div>
   </section>
 
@@ -876,6 +914,14 @@ footer img{height:36px;width:auto}
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото работы" hidden>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Закрыть">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Предыдущее фото">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Следующее фото">›</button>
+  <div class="lb-bar"><span id="lbCap"></span><span id="lbNum"></span></div>
+</div>
+
 <a class="to-top shine" id="toTop" href="#top" aria-label="Наверх" hidden><img src="img/favicon-180.png" alt="" width="180" height="180"></a>
 <script>
 (function(){
@@ -893,26 +939,79 @@ footer img{height:36px;width:auto}
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id.slice(2))})});
   document.querySelectorAll('.svc[data-tab]').forEach(function(c){c.addEventListener('click',function(){show(c.dataset.tab)})});
 
-  // Галерея: добавляйте работы в WORKS — {src:'img/файл.webp', title:'Подпись', cat:'signs|print|films|souvenirs|digital'}
-  var WORKS=[
-    {src:'img/work-grif.webp',title:'Вывеска на фасаде, GRIF.PRO',cat:'signs'},
-    {src:'img/work-produkty.webp',title:'Объёмные световые буквы «ПРОДУКТЫ»',cat:'signs'},
-    {src:'img/souvenirs.webp',title:'Сувениры с логотипом',cat:'souvenirs'},
-    {src:'img/sites.webp',title:'Сайт для бизнеса',cat:'digital'},
-    {title:'Баннер для фасада',cat:'print'},{title:'Визитки и листовки',cat:'print'},
-    {title:'Оклейка витрины',cat:'films'},{title:'Световой короб',cat:'signs'}
+  // Галерея: два уровня. GROUPS — направления (плитки с иконками), PROJECTS — работы с фото.
+  // Новая работа: добавить в PROJECTS {id, t, cover, img:[...]} и её id в items нужного направления.
+  // Фото собирает скрипт портфолио-сборка.py (папка img/p/).
+  var PROJECTS=[{"t":"Световые буквы и вывеска автоцентра","c":"signs","cover":"img/p/sto-cover.webp","img":["img/p/sto-1.webp","img/p/sto-2.webp","img/p/sto-3.webp","img/p/sto-4.webp","img/p/sto-5.webp","img/p/sto-6.webp"],"id":"sto"},{"t":"Световые буквы для точки уличной еды","c":"signs","cover":"img/p/shaurma-cover.webp","img":["img/p/shaurma-1.webp","img/p/shaurma-2.webp"],"id":"shaurma"},{"t":"Неоновая вывеска из гибкого неона","c":"signs","cover":"img/p/neon-cover.webp","img":["img/p/neon-1.webp","img/p/neon-2.webp","img/p/neon-3.webp"],"id":"neon"},{"t":"Объёмные световые буквы «ПРОДУКТЫ»","c":"signs","cover":"img/p/produkty-cover.webp","img":["img/p/produkty-1.webp","img/p/produkty-2.webp"],"id":"produkty"},{"t":"Вывеска на фасаде спортклуба","c":"signs","cover":"img/work-grif.webp","img":["img/work-grif.webp"],"id":"work-grif"},{"t":"Вывеска и оформление фасада ломбарда","c":"signs","cover":"img/p/lombard-cover.webp","img":["img/p/lombard-1.webp","img/p/lombard-2.webp","img/p/lombard-3.webp","img/p/lombard-4.webp","img/p/lombard-5.webp","img/p/lombard-6.webp"],"id":"lombard"},{"t":"Объёмные буквы на фасаде","c":"signs","cover":"img/p/stolovaya-cover.webp","img":["img/p/stolovaya-1.webp"],"id":"stolovaya"},{"t":"Вывеска и оформление кофейни","c":"signs","cover":"img/p/coffee-cover.webp","img":["img/p/coffee-1.webp","img/p/coffee-2.webp","img/p/coffee-3.webp","img/p/coffee-4.webp"],"id":"coffee"},{"t":"Вывеска и оклейка витрин магазина","c":"signs","cover":"img/p/vape-cover.webp","img":["img/p/vape-1.webp","img/p/vape-2.webp","img/p/vape-3.webp","img/p/vape-4.webp"],"id":"vape"},{"t":"Оформление входной группы магазина одежды","c":"signs","cover":"img/p/shop-cover.webp","img":["img/p/shop-1.webp"],"id":"shop"},{"t":"Световая картина с подсветкой","c":"signs","cover":"img/p/lightbox-cover.webp","img":["img/p/lightbox-1.webp","img/p/lightbox-2.webp","img/p/lightbox-3.webp"],"id":"lightbox"},{"t":"Логотип с подсветкой в интерьере","c":"signs","cover":"img/p/logo-cover.webp","img":["img/p/logo-1.webp"],"id":"logo"},{"t":"Табло с электронными ценами","c":"signs","cover":"img/p/tablo-cover.webp","img":["img/p/tablo-1.webp"],"id":"tablo"},{"t":"Брендирование грузовиков","c":"films","cover":"img/p/trucks-cover.webp","img":["img/p/trucks-1.webp","img/p/trucks-2.webp","img/p/trucks-3.webp","img/p/trucks-4.webp","img/p/trucks-5.webp","img/p/trucks-6.webp"],"id":"trucks"},{"t":"Оклейка фургона","c":"films","cover":"img/p/van-cover.webp","img":["img/p/van-1.webp","img/p/van-2.webp","img/p/van-3.webp"],"id":"van"},{"t":"Брендирование автомобиля доставки","c":"films","cover":"img/p/delivery-cover.webp","img":["img/p/delivery-1.webp","img/p/delivery-2.webp","img/p/delivery-3.webp","img/p/delivery-4.webp"],"id":"delivery"},{"t":"Оклейка легкового автомобиля","c":"films","cover":"img/p/taxi-cover.webp","img":["img/p/taxi-1.webp","img/p/taxi-2.webp"],"id":"taxi"},{"t":"Оформление фуд-трака","c":"films","cover":"img/p/foodtruck-cover.webp","img":["img/p/foodtruck-1.webp","img/p/foodtruck-2.webp"],"id":"foodtruck"},{"t":"Надписи на спецтехнику","c":"films","cover":"img/p/special-cover.webp","img":["img/p/special-1.webp","img/p/special-2.webp"],"id":"special"},{"t":"Оклейка витрин кафе","c":"films","cover":"img/p/cafe-cover.webp","img":["img/p/cafe-1.webp","img/p/cafe-2.webp","img/p/cafe-3.webp","img/p/cafe-4.webp"],"id":"cafe"},{"t":"Матовая плёнка с рисунком для музея","c":"films","cover":"img/p/fishmuseum-cover.webp","img":["img/p/fishmuseum-1.webp","img/p/fishmuseum-2.webp","img/p/fishmuseum-3.webp","img/p/fishmuseum-4.webp"],"id":"fishmuseum"},{"t":"Оклейка холодильных витрин","c":"films","cover":"img/p/fridge-cover.webp","img":["img/p/fridge-1.webp","img/p/fridge-2.webp"],"id":"fridge"},{"t":"Оформление экспозиции музея","c":"decor","cover":"img/p/museum-cover.webp","img":["img/p/museum-1.webp","img/p/museum-2.webp","img/p/museum-3.webp"],"id":"museum"},{"t":"Оформление мемориальной стелы","c":"decor","cover":"img/p/stela-cover.webp","img":["img/p/stela-1.webp","img/p/stela-2.webp","img/p/stela-3.webp","img/p/stela-4.webp","img/p/stela-5.webp","img/p/stela-6.webp"],"id":"stela"},{"t":"Информационные стенды","c":"decor","cover":"img/p/stands-cover.webp","img":["img/p/stands-1.webp"],"id":"stands"},{"t":"Баннер для продуктового магазина","c":"print","cover":"img/p/banner-cover.webp","img":["img/p/banner-1.webp"],"id":"banner"},{"t":"Баннер на фасад торгового центра","c":"print","cover":"img/p/facade-cover.webp","img":["img/p/facade-1.webp"],"id":"facade"},{"t":"Визитки","c":"print","cover":"img/p/cards-cover.webp","img":["img/p/cards-1.webp","img/p/cards-2.webp","img/p/cards-3.webp","img/p/cards-4.webp"],"id":"cards"},{"t":"Настольные календари","c":"print","cover":"img/p/calendars-cover.webp","img":["img/p/calendars-1.webp"],"id":"calendars"},{"t":"Штендер","c":"print","cover":"img/p/shtender-cover.webp","img":["img/p/shtender-1.webp"],"id":"shtender"},{"t":"Адресные таблички","c":"print","cover":"img/p/plates-cover.webp","img":["img/p/plates-1.webp"],"id":"plates"},{"t":"Кружки с печатью","c":"souvenirs","cover":"img/p/mugs-cover.webp","img":["img/p/mugs-1.webp"],"id":"mugs"},{"t":"Декоративная тарелка","c":"souvenirs","cover":"img/p/plate-cover.webp","img":["img/p/plate-1.webp"],"id":"plate"},{"t":"Шоппер с вышивкой логотипа","c":"souvenirs","cover":"img/p/shopper-cover.webp","img":["img/p/shopper-1.webp"],"id":"shopper"}];
+  var IC={
+    signs:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9.5 20v-6h5v6"/>',
+    neon:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    auto:'<path d="M2 7h12v9H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    glass:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M3 12h18"/><path d="M6 9l2.5-2.5M15 16.5l3-3"/>',
+    museum:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>',
+    print:'<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+    gift:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3c0 1 1 1.5 1 2.5M11.5 3c0 1 1 1.5 1 2.5"/>',
+    digital:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 10l2 2-2 2M13 14h3"/>'
+  };
+  var GROUPS=[
+    {id:'signs', t:'Вывески и световые буквы', ic:'signs', bg:'var(--c)', fg:'#fff', items:['sto','lombard','shaurma','produkty','coffee','vape','work-grif','stolovaya','shop']},
+    {id:'neon', t:'Неон и подсветка', ic:'neon', bg:'var(--m)', fg:'#fff', items:['neon','lightbox','logo','tablo']},
+    {id:'auto', t:'Брендирование авто', ic:'auto', bg:'var(--y)', fg:'#16151A', items:['trucks','van','delivery','foodtruck','taxi','special']},
+    {id:'glass', t:'Оклейка витрин', ic:'glass', bg:'#fff', fg:'#16151A', items:['cafe','fishmuseum','fridge']},
+    {id:'museum', t:'Музеи и памятные места', ic:'museum', bg:'linear-gradient(135deg,var(--c),var(--m))', fg:'#fff', items:['museum','stela','stands']},
+    {id:'print', t:'Полиграфия', ic:'print', bg:'linear-gradient(135deg,var(--m),var(--y))', fg:'#fff', items:['cards','banner','facade','calendars','shtender','plates']},
+    {id:'gift', t:'Сувениры', ic:'gift', bg:'linear-gradient(135deg,var(--y),var(--c))', fg:'#16151A', items:['mugs','shopper','plate']},
+    {id:'digital', t:'Сайты, ИИ и приложения', ic:'digital', bg:'linear-gradient(135deg,var(--c),var(--m) 55%,var(--y))', fg:'#fff', items:[], soon:['Сайт с формой заявок','ИИ-продавец в Telegram','Мини-приложение в фирменном стиле']}
   ];
-  var gal=document.getElementById('gal');
-  var dots='<span class="dots"><b class="sw-c"></b><b class="sw-m"></b><b class="sw-y"></b><b class="sw-k"></b></span>';
-  function render(f){
-    var list=WORKS.filter(function(w){return f==='all'||w.cat===f});
-    gal.innerHTML=list.map(function(w){
-      return '<figure class="gitem">'+(w.src?'<img src="'+w.src+'" alt="'+w.title+'" loading="lazy">':'<div class="ph">'+dots+'<span>Фото скоро</span></div>')+'<figcaption>'+w.title+'</figcaption></figure>';
-    }).join('')||'<p class="gal-note">В этой категории пока нет работ.</p>';
+  var BY={}; PROJECTS.forEach(function(p,i){BY[p.id]=i});
+  var cats=document.getElementById('cats'), gwrap=document.getElementById('gwrap'), gal=document.getElementById('gal'), gTitle=document.getElementById('gTitle');
+  var SPL=['img/splat-cyan.webp','img/splat-magenta.webp','img/splat-yellow.webp'];
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function plural(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'работа':(a>=2&&a<=4&&(b<12||b>14)?'работы':'работ'))}
+  cats.innerHTML=GROUPS.map(function(g,i){
+    var cnt=g.items.length?plural(g.items.length):'скоро';
+    return '<button type="button" class="cat" role="listitem" data-g="'+i+'"><img class="cat-splat" src="'+SPL[i%3]+'" alt="" aria-hidden="true">'+
+      '<span class="cat-ic" style="background:'+g.bg+';color:'+g.fg+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[g.ic]+'</svg></span>'+
+      '<span class="cat-t cond">'+esc(g.t)+'</span><span class="cat-n">'+cnt+' →</span></button>';
+  }).join('');
+  var gallerySec=document.getElementById('gallery');
+  function toTopOfGallery(){var y=gallerySec.getBoundingClientRect().top+window.scrollY-70;if(window.scrollY>y)window.scrollTo({top:y})}
+  function openGroup(i){
+    var g=GROUPS[i]; gTitle.textContent=g.t;
+    if(g.items.length){
+      gal.innerHTML=g.items.map(function(id){var j=BY[id],p=PROJECTS[j],n=p.img.length;
+        return '<button type="button" class="gitem" data-i="'+j+'" aria-label="'+esc(p.t)+(n>1?', '+n+' фото':'')+'"><img src="'+p.cover+'" alt="'+esc(p.t)+'" loading="lazy">'+(n>1?'<span class="gcount">'+n+' фото</span>':'')+'<span class="gcap">'+esc(p.t)+'</span></button>';
+      }).join('');
+    } else {
+      var dots='<span class="dots"><b class="sw-c"></b><b class="sw-m"></b><b class="sw-y"></b><b class="sw-k"></b></span>';
+      gal.innerHTML=g.soon.map(function(t){return '<div class="gitem"><div class="ph">'+dots+'<span>'+esc(t)+'<br>Скоро здесь появятся наши работы</span></div></div>'}).join('');
+    }
+    cats.hidden=true; gwrap.hidden=false; toTopOfGallery(); document.getElementById('gBack').focus({preventScroll:true});
   }
-  var fb=[].slice.call(document.querySelectorAll('.filters .tab'));
-  fb.forEach(function(x){x.addEventListener('click',function(){fb.forEach(function(y){y.setAttribute('aria-selected',String(y===x))});render(x.dataset.f)})});
-  render('all');
+  function closeGroup(){var last=gwrap.dataset.g;gwrap.hidden=true;cats.hidden=false;toTopOfGallery();var b=cats.querySelector('[data-g="'+last+'"]');if(b)b.focus({preventScroll:true})}
+  cats.addEventListener('click',function(e){var b=e.target.closest('.cat');if(b){gwrap.dataset.g=b.dataset.g;openGroup(+b.dataset.g)}});
+  document.getElementById('gBack').addEventListener('click',closeGroup);
+
+  // Просмотр фото работы: стрелки, свайп, Esc
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lbNum=document.getElementById('lbNum'), P=null, k=0, lastFocus=null;
+  function lbShow(){
+    lbImg.src=P.img[k]; lbImg.alt=P.t; lbCap.textContent=P.t;
+    lbNum.textContent=P.img.length>1?(k+1)+' / '+P.img.length:'';
+    lb.classList.toggle('single',P.img.length<2);
+    if(P.img.length>1){var pre=new Image();pre.src=P.img[(k+1)%P.img.length]}
+  }
+  function lbOpen(i){P=PROJECTS[i];k=0;lastFocus=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';lbShow();document.getElementById('lbClose').focus()}
+  function lbClose(){lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');if(lastFocus)lastFocus.focus()}
+  function lbGo(d){if(!P||P.img.length<2)return;k=(k+d+P.img.length)%P.img.length;lbShow()}
+  gal.addEventListener('click',function(e){var b=e.target.closest('.gitem');if(b&&b.dataset.i)lbOpen(+b.dataset.i)});
+  document.getElementById('lbClose').addEventListener('click',lbClose);
+  document.getElementById('lbPrev').addEventListener('click',function(){lbGo(-1)});
+  document.getElementById('lbNext').addEventListener('click',function(){lbGo(1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))lbClose()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft')lbGo(-1);else if(e.key==='ArrowRight')lbGo(1)});
+  var sx=null;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)lbGo(dx<0?1:-1);sx=null},{passive:true});
 
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click',function(){
