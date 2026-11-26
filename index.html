@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E0D12">
+<meta charset="utf-8">
 <title>4ЦВЕТА — рекламное агентство</title>
-<meta name="description" content="4ЦВЕТА — рекламное агентство в Феодосии: полиграфия, наружная реклама, сувениры с логотипом, сайты и чат-боты. Работаем с 2017 года по всему Восточному Крыму.">
+<meta name="description" content="Рекламное агентство «4ЦВЕТА» в Феодосии: световые вывески, баннеры, полиграфия, сайты с заявками в Telegram, ИИ-продавцы и мини-приложения. Бесплатный эскиз, срок и цена в договоре, гарантия 6 месяцев на вывески.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
@@ -179,7 +180,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 .two h4{font-size:15px;font-weight:800}
 
 /* digital */
-.digital .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.digital .wrap{display:block}
 .dig-text{display:grid;gap:18px;justify-items:start;min-width:0}
 .dig-text p{color:var(--muted);font-size:17px}
 .dig-list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
@@ -190,7 +191,63 @@ tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 .dig-art img.shot:hover{transform:scale(1.03) rotate(-.5deg)}
 .dig-art .shot.wide{grid-column:1/-1}
 .dig-art .man{position:absolute;right:-8px;bottom:-30px;height:62%;width:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));pointer-events:none}
-@media (max-width:860px){.digital .wrap{grid-template-columns:minmax(0,1fr)}.dig-art .man{height:48%}}
+@media (max-width:860px){.dig-art .man{height:48%}}
+
+/* pains: «Знакомо?» */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pain{display:grid;gap:12px;align-content:start;padding:26px;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line);min-width:0}
+.pain .q{font-size:20px}
+.pain p{color:var(--muted);font-size:15px}
+.pain .fix{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-weight:700;font-size:15px;color:var(--fg)}
+.pain .fix a{color:var(--c);text-decoration:none;font-weight:800;white-space:nowrap}
+.pain .fix a:hover{text-decoration:underline}
+.pain .tag{justify-self:start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#16151A}
+
+/* digital products */
+.digital{background:var(--bg)}
+.dig-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:clamp(28px,4vw,44px)}
+.dig-hook{font-size:clamp(18px,2.2vw,22px);color:var(--fg);font-weight:600;max-width:46ch}
+.dig-hook b{color:var(--y)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.prod{position:relative;display:grid;gap:14px;align-content:start;padding:28px;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;isolation:isolate;min-width:0}
+.prod::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--bar,var(--c))}
+.prod h3{font-size:24px}
+.prod p{color:var(--muted);font-size:15px}
+.prod ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.prod li{display:flex;gap:10px;font-size:15px;font-weight:600}
+.prod li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:2px;background:var(--bar,var(--c))}
+.prod .price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:800;font-size:15px}
+.prod .price em{font-style:normal;color:var(--y);font-size:20px}
+.prod .price small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
+.proof{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:clamp(22px,3vw,32px);border-radius:var(--radius);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,var(--paper)),color-mix(in srgb,var(--m) 16%,var(--paper)));box-shadow:0 0 0 1px var(--line)}
+.proof h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.proof p{color:var(--fg);opacity:.85;max-width:60ch}
+.proof .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.dig-top{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:minmax(0,1fr)}}
+
+/* guarantees */
+.guar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:22px;border-radius:var(--radius);background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.guar .gi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#16151A}
+.guar .gi svg{width:24px;height:24px}
+.guar h3{font-size:19px;margin-bottom:6px}
+.guar p{color:var(--muted);font-size:15px}
+
+.guarantees{background:var(--paper)}
+#prices{background:var(--bg)}
+#prices .panel{background:var(--paper)}
+#faq{background:var(--paper)}
+
+/* faq */
+.faq-list{display:grid;gap:10px;max-width:900px}
+.faq-list details{border-radius:14px;background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:800;font-size:17px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--raise);font-size:20px;line-height:1;transition:transform .25s,background .25s}
+.faq-list details[open] summary::after{transform:rotate(45deg);background:var(--m);color:#fff}
+.faq-list summary:hover{color:var(--c)}
+.faq-list .a{padding:0 20px 20px;color:var(--muted);font-size:16px;max-width:72ch}
+.faq-list .a p+p{margin-top:8px}
 
 /* gallery */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -207,7 +264,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 .sw-c{background:var(--c)}.sw-m{background:var(--m)}.sw-y{background:var(--y)}.sw-k{background:#fff}
 
 /* about */
-.about{overflow:hidden;background:var(--paper)}
+.about{overflow:hidden;background:var(--bg)}
 .about .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .about .peg{position:absolute;right:-6%;top:6%;width:min(620px,60vw);opacity:.05;pointer-events:none;z-index:0}
 .about-text{display:grid;gap:18px;min-width:0;justify-items:start}
@@ -216,7 +273,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 .big-year{font-weight:800;font-stretch:75%;font-size:clamp(96px,16vw,190px);line-height:.85;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 8s linear infinite}
 .about-text h2{font-size:clamp(28px,4vw,46px)}
 .values{display:grid;gap:12px;min-width:0}
-.value{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:var(--radius);background:var(--bg);box-shadow:0 0 0 1px var(--line);transition:transform .3s}
+.value{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .3s}
 .value:hover{transform:translateX(6px)}
 .value b{width:14px;height:14px;border-radius:4px;margin-top:6px}
 .value h3{font-size:18px;margin-bottom:4px}
@@ -226,10 +283,12 @@ tbody tr:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 /* order */
 .order .wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(20px,4vw,48px);align-items:end}
 .order-main{min-width:0}
-.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px}
+.order-cta{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.order-cta .hint{color:var(--muted);font-size:14px;max-width:34ch}
 .step{display:grid;gap:8px;padding:24px;border-radius:var(--radius);background:var(--paper);box-shadow:0 0 0 1px var(--line)}
 .step .n{font-weight:800;font-stretch:75%;font-size:46px;line-height:1}
-.step:nth-child(1) .n{color:var(--c)}.step:nth-child(2) .n{color:var(--m)}.step:nth-child(3) .n{color:var(--y)}
+.step:nth-child(1) .n{color:var(--c)}.step:nth-child(2) .n{color:var(--m)}.step:nth-child(3) .n{color:var(--y)}.step:nth-child(4) .n{color:#fff}
 .step h3{font-size:20px}
 .step p{color:var(--muted);font-size:15px}
 .need{margin-top:18px;padding:16px 20px;border-radius:14px;background:color-mix(in srgb,var(--y) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--y) 35%,transparent);font-weight:600}
@@ -270,25 +329,27 @@ footer img{height:36px;width:auto}
     <a class="logo" href="#top" aria-label="4ЦВЕТА — рекламное агентство, на главную"><span class="logo-mark shine"><img class="splash" src="img/logo-splash.webp" alt="" width="415" height="366"><img class="horse" src="img/logo-horse.webp" alt="" width="415" height="366"></span><span class="logo-word-wrap shine"><img class="logo-word" src="img/logo-word.webp" alt="4ЦВЕТА" width="645" height="315"></span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#services">Услуги</a>
+      <a href="#digital">Сайты и ИИ</a>
+      <a href="#guarantees">Гарантии</a>
       <a href="#prices">Цены</a>
-      <a href="#digital">Сайты и боты</a>
       <a href="#gallery">Работы</a>
-      <a href="#about">О нас</a>
+      <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn-main btn-desk" href="#contacts">Рассчитать заказ</a>
+    <a class="btn btn-main btn-desk" href="#contacts">Бесплатный эскиз</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Открыть меню"><span></span></button>
   </div>
   <div class="mnav" id="mnav" hidden>
     <div class="wrap">
       <a href="#services">Услуги</a>
+      <a href="#digital">Сайты, ИИ-продавцы, приложения</a>
+      <a href="#guarantees">Гарантии</a>
       <a href="#prices">Цены</a>
-      <a href="#digital">Сайты и боты</a>
       <a href="#gallery">Работы</a>
-      <a href="#about">О нас</a>
       <a href="#order">Как заказать</a>
+      <a href="#faq">Вопросы и ответы</a>
       <a href="#contacts">Контакты</a>
-      <a class="btn btn-main" href="#contacts">Рассчитать заказ</a>
+      <a class="btn btn-main" href="#contacts">Получить бесплатный эскиз</a>
     </div>
   </div>
 </header>
@@ -297,12 +358,12 @@ footer img{height:36px;width:auto}
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <span class="brush m">Рекламное агентство с 2017 года</span>
+        <span class="brush m">Рекламное агентство в Феодосии с 2017 года</span>
         <h1 class="cond">Сделаем так,<br>чтобы вас <span class="zam"><img src="img/t-zametili.webp" alt="заметили" width="900" height="172"></span></h1>
         <span class="underline y" aria-hidden="true"></span>
-        <p class="hero-lead"><strong>Полиграфия и наружная реклама, дизайн, сувениры и сайты.</strong> Печатаем, изготавливаем и монтируем для бизнеса Восточного Крыма.</p>
+        <p class="hero-lead"><strong>Вывеска, которую видно с другой стороны улицы. Сайт, с которого заявки приходят вам в Telegram. ИИ-продавец, который отвечает клиенту за несколько секунд, даже в полночь.</strong> Срок записываем в договор, цену фиксируем до начала работ.</p>
         <div class="hero-cta">
-          <a class="btn btn-main" href="#contacts">Рассчитать заказ</a>
+          <a class="btn btn-main" href="#contacts">Получить бесплатный эскиз</a>
           <a class="btn btn-ghost" href="#prices">Смотреть цены</a>
         </div>
         <div class="chips" aria-label="География">
@@ -318,25 +379,61 @@ footer img{height:36px;width:auto}
 
   <section class="facts" aria-label="Коротко о нас">
     <div class="wrap">
-      <div class="fact"><strong>с 2017</strong><span>работаем в Феодосии</span></div>
-      <div class="fact"><strong>6 направлений</strong><span>от визиток до чат-ботов</span></div>
-      <div class="fact"><strong>до 5 дней</strong><span>тиражи визиток от 1 000 шт.</span></div>
-      <div class="fact"><strong>своя мастерская</strong><span>световые короба и буквы</span></div>
+      <div class="fact"><strong>эскиз бесплатно</strong><span>покажем результат до оплаты</span></div>
+      <div class="fact"><strong>срок в договоре</strong><span>о задержке предупреждаем заранее</span></div>
+      <div class="fact"><strong>6 месяцев</strong><span>гарантия на световые вывески</span></div>
+      <div class="fact"><strong>с 2017 года</strong><span>в Феодосии, договор и чек</span></div>
     </div>
   </section>
 
-  <section id="services">
+  <section id="pains">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="brush m">Знакомо?</span>
+        <h2 class="cond">Почему клиенты проходят <span class="acc">мимо</span></h2>
+        <p>Человек выбирает за несколько секунд: на улице, в поиске или в мессенджере. Если в этот момент вас не видно или вы не отвечаете, он уходит к соседу.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain">
+          <span class="tag sw-c">Улица</span>
+          <h3 class="cond q">Вечером вас не видно</h3>
+          <p>После заката тёмный фасад сливается с улицей. Вечерние прохожие идут мимо и даже не знают, что вы открыты.</p>
+          <p class="fix">Световой короб или объёмные буквы с подсветкой. <a href="#prices">Цены →</a></p>
+        </div>
+        <div class="pain">
+          <span class="tag sw-m" style="color:#fff">Интернет</span>
+          <h3 class="cond q">Ищут вас, а находят конкурента</h3>
+          <p>У соседа есть сайт с ценами и кнопкой «Оставить заявку». У вас только телефон, на который не всегда успевают ответить.</p>
+          <p class="fix">Сайт с формой заявки, которая сразу приходит вам в Telegram. <a href="#digital">Подробнее →</a></p>
+        </div>
+        <div class="pain">
+          <span class="tag sw-y">Мессенджеры</span>
+          <h3 class="cond q">Пишут ночью, вы отвечаете утром</h3>
+          <p>Пока вы спите, клиент написал в три компании. Закажет он у той, что ответила первой.</p>
+          <p class="fix">ИИ-продавец отвечает за секунды и записывает контакт. <a href="#digital">Подробнее →</a></p>
+        </div>
+        <div class="pain">
+          <span class="tag sw-k">Впечатление</span>
+          <h3 class="cond q">Реклама выглядит самодельной</h3>
+          <p>Выцветший баннер и листовка с домашнего принтера заставляют клиента сомневаться, стоит ли к вам заходить.</p>
+          <p class="fix">Макет, печать на плотных материалах и монтаж под ключ. <a href="#services">Услуги →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="prices">
     <div class="wrap">
       <div class="sec-head">
         <span class="brush c">Что мы делаем</span>
         <h2 class="cond">Всё, чтобы вас было <span class="acc">видно</span></h2>
-        <p>С улицы, в руках и в интернете. Подбираем материал и формат, делаем макет, печатаем и монтируем.</p>
+        <p>С улицы, в руках у клиента и в интернете. Макет, печать, изготовление и монтаж в одном месте, искать трёх подрядчиков не придётся.</p>
       </div>
       <div class="svc-grid">
         <a class="svc" href="#prices" data-tab="cards">
           <span class="ic sw-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h4"/></svg></span>
           <h3 class="cond">Цифровая печать</h3>
-          <p>Визитки 4+4 на бумаге 300 г/м² с ламинацией, листовки, печать на листах SRA3.</p>
+          <p>Визитки и листовки, которые не стыдно отдать в руки. Плотная бумага 300 г/м², ламинация, тираж от 100 штук.</p>
           <span class="from">Визитки — от <em>750 ₽</em> за 100 шт.</span>
           <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="peek" src="img/mascot-cards.webp" alt="" aria-hidden="true">
@@ -344,7 +441,7 @@ footer img{height:36px;width:auto}
         <a class="svc" href="#prices" data-tab="banners">
           <span class="ic sw-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4z"/><path d="M8 15v4M16 15v4"/></svg></span>
           <h3 class="cond">Широкоформатная печать</h3>
-          <p>Баннеры ламинированные, литые и перфорированные, блюбэк, сити-постеры, холст.</p>
+          <p>Баннер на фасад или забор, который читается с дороги. Ламинированные, литые и сетчатые баннеры, сити-постеры, холст.</p>
           <span class="from">Баннер — от <em>850 ₽/м²</em></span>
           <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="peek" src="img/mascot-banner.webp" alt="" aria-hidden="true">
@@ -352,7 +449,7 @@ footer img{height:36px;width:auto}
         <a class="svc" href="#prices" data-tab="films">
           <span class="ic" style="background:var(--y);color:#16151A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h10v13H7a3 3 0 0 0-3 3z"/><path d="M4 20V7"/></svg></span>
           <h3 class="cond">Плёнки и оклейка</h3>
-          <p>Oracal с печатью и без, перфорированная, зеркальная, светоотражающая плёнка, плоттерная резка.</p>
+          <p>Витрина, которая работает как реклама. Плёнка Oracal с печатью, перфорированная плёнка для стёкол, плоттерная резка.</p>
           <span class="from">Oracal — от <em>720 ₽/м²</em></span>
           <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="peek" src="img/mascot-film.webp" alt="" aria-hidden="true">
@@ -360,7 +457,7 @@ footer img{height:36px;width:auto}
         <a class="svc" href="#prices" data-tab="outdoor">
           <span class="ic" style="background:#fff;color:#16151A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5"/><rect x="5" y="9" width="14" height="6" rx="1"/><path d="M8 15v5M16 15v5"/></svg></span>
           <h3 class="cond">Наружная реклама</h3>
-          <p>Световые короба, объёмные буквы, таблички, штендеры, пресс-воллы. Изготавливаем и монтируем.</p>
+          <p>Вас видно издалека и в темноте. Световые короба и объёмные буквы делаем в своей мастерской и монтируем. Гарантия 6 месяцев.</p>
           <span class="from">Световой короб — от <em>17 000 ₽</em></span>
           <span class="go">К ценам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="peek" src="img/mascot-letter.webp" alt="" aria-hidden="true">
@@ -368,19 +465,99 @@ footer img{height:36px;width:auto}
         <a class="svc" href="#contacts">
           <span class="ic" style="background:linear-gradient(135deg,var(--c),var(--m))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg></span>
           <h3 class="cond">Сувениры с логотипом</h3>
-          <p>Блокноты, кружки, ручки и другая продукция с фирменной символикой для клиентов и команды.</p>
+          <p>Кружка или блокнот с логотипом остаются у клиента и напоминают о вас каждый день. Подарки для клиентов и команды.</p>
           <span class="from">Расчёт по тиражу</span>
           <span class="go">Запросить расчёт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="peek" src="img/mascot-tablet.webp" alt="" aria-hidden="true">
         </a>
         <a class="svc" href="#digital">
           <span class="ic" style="background:linear-gradient(135deg,var(--m),var(--y))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 10l2 2-2 2M13 14h3"/></svg></span>
-          <h3 class="cond">Сайты и чат-боты</h3>
-          <p>Лендинги и сайты компаний, интернет-магазины, чат-боты и ИИ-ассистенты, которые отвечают клиентам даже ночью.</p>
-          <span class="from">Расчёт по задаче</span>
+          <h3 class="cond">Сайты, ИИ-продавцы, приложения</h3>
+          <p>Заявки с сайта приходят вам в Telegram, а ИИ-продавец отвечает клиентам за секунды круглосуточно.</p>
+          <span class="from">Сайт с заявками — от <em>30 000 ₽</em></span>
           <span class="go">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="peek" src="img/mascot-laptop.webp" alt="" aria-hidden="true">
         </a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="digital" class="digital">
+    <div class="wrap">
+      <div class="dig-top">
+        <div class="dig-text">
+          <span class="brush m">Сайты, ИИ-продавцы, приложения</span>
+          <h2 class="cond" style="font-size:clamp(34px,5.6vw,64px)">Заявки из интернета, которые <span class="acc" style="font-style:italic;font-stretch:100%;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s linear infinite;padding-right:.08em">не теряются</span></h2>
+          <p class="dig-hook">Клиент написал в 23:40. Конкурент ответит утром. Ваш ИИ-продавец ответит <b>за несколько секунд</b>, запишет телефон, а вы получите готовую заявку в Telegram.</p>
+        </div>
+        <div class="dig-art">
+          <img class="shot wide" src="img/sites.webp" alt="Пример сайта для бизнеса с формой заявки" width="900" height="532">
+          <img class="shot wide" src="img/chatbot.webp" alt="Пример ИИ-продавца в Telegram" width="900" height="532">
+          <img class="man" src="img/mascot-laptop.webp" alt="" aria-hidden="true">
+        </div>
+      </div>
+
+      <div class="prod-grid">
+        <article class="prod" style="--bar:var(--c)">
+          <h3 class="cond">Сайт, который приносит заявки</h3>
+          <p>Клиент заполняет форму за минуту, и заявка сразу приходит вам в Telegram или на почту. Вы видите имя, телефон и что нужно, и перезваниваете, пока клиент не передумал.</p>
+          <ul>
+            <li>Цены и работы на одной странице</li>
+            <li>Корректно открывается с телефона</li>
+            <li>Заявки в удобный вам мессенджер</li>
+          </ul>
+          <p class="price">Сайт со сбором заявок — от <em>30 000 ₽</em><small>Сайт-визитка от 10 000 ₽ · интернет-магазин от 50 000 ₽</small></p>
+        </article>
+        <article class="prod" style="--bar:var(--m)">
+          <h3 class="cond">ИИ-продавец 24/7</h3>
+          <p>Отвечает клиентам в Telegram за несколько секунд, днём и ночью. Знает ваши услуги и цены, задаёт уточняющие вопросы и передаёт вам заявку с контактами.</p>
+          <ul>
+            <li>Понимает текст и голосовые сообщения</li>
+            <li>Не устаёт, не грубит и не уходит в отпуск</li>
+            <li>Вы подключаетесь, когда клиент готов заказать</li>
+          </ul>
+          <p class="price">Разработка — от <em>45 000 ₽</em><small>Сервер и нейросеть оплачиваются ежемесячно по факту, сумму считаем под ваш поток клиентов</small></p>
+        </article>
+        <article class="prod" style="--bar:var(--y)">
+          <h3 class="cond">Мини-приложение в вашем стиле</h3>
+          <p>Каталог, цены и кнопка заказа открываются прямо в Telegram, скачивать ничего не нужно. Цвета, логотип и шрифты ваши, как на вывеске и визитках.</p>
+          <ul>
+            <li>Заказ в пару касаний, без звонков</li>
+            <li>Контакты клиента подставляются сами</li>
+            <li>Каждый заказ приходит вам в чат с номером</li>
+          </ul>
+          <p class="price">Разработка — от <em>50 000 ₽</em><small>Можно вместе с ИИ-продавцом в одном боте</small></p>
+        </article>
+      </div>
+
+      <div class="proof">
+        <div>
+          <h3 class="cond">Попробуйте на нашем примере</h3>
+          <p>Наш собственный бот и мини-приложение работают по этой схеме прямо сейчас. Откройте каталог, выберите услугу и посмотрите, как это увидят ваши клиенты. Заявка придёт нам так же, как будет приходить вам.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="https://t.me/fourcolorsbot_bot?startapp" target="_blank" rel="noopener">Открыть наш каталог в Telegram</a>
+          <a class="btn btn-ghost" href="#contacts">Обсудить проект</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guarantees" class="guarantees">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="brush y">Наши обещания</span>
+        <h2 class="cond">Что мы <span class="acc">записываем в договор</span></h2>
+        <p>Мы дорожим нашими клиентами и хотим, чтобы вы были уверены в результате с первого звонка. Поэтому главные договорённости закрепляем на бумаге: срок, цену и ответственность за качество.</p>
+      </div>
+      <div class="guar-grid">
+        <div class="guar"><span class="gi sw-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span><div><h3 class="cond">Срок в договоре</h3><p>Называем дату готовности до начала работ. Если что-то задерживается, сообщаем заранее и сами, звонить и выяснять вам не придётся.</p></div></div>
+        <div class="guar"><span class="gi sw-m" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><h3 class="cond">Цена не растёт</h3><p>После согласования макета и сметы стоимость фиксируется. За работы, которые вы не заказывали, платить не придётся.</p></div></div>
+        <div class="guar"><span class="gi sw-y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><div><h3 class="cond">Переделка за наш счёт</h3><p>Если брак или ошибка по нашей вине, переделываем бесплатно. Перед печатью присылаем макет на проверку, чтобы опечатка не ушла в тираж.</p></div></div>
+        <div class="guar"><span class="gi sw-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 class="cond">Гарантия 6 месяцев</h3><p>На световые короба и объёмные буквы. Гарантия не распространяется на повреждения при эксплуатации и действия третьих лиц.</p></div></div>
+        <div class="guar"><span class="gi sw-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><h3 class="cond">Эскиз бесплатно</h3><p>Покажем, как будет выглядеть вывеска или баннер, ещё до оплаты. Макет для печати делаем платно, его стоимость назовём заранее.</p></div></div>
+        <div class="guar"><span class="gi sw-m" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><h3 class="cond">Договор и чек</h3><p>Работаем по договору, выдаём чек, принимаем безналичную оплату от юрлиц. Предоплата 65%, остаток после сдачи работы.</p></div></div>
       </div>
     </div>
   </section>
@@ -391,7 +568,7 @@ footer img{height:36px;width:auto}
       <div class="sec-head">
         <span class="brush y">Цены</span>
         <h2 class="cond">Наши <span class="acc">цены</span></h2>
-        <p>Цены в рублях. Точную стоимость считаем под ваш макет, материал и тираж.</p>
+        <p>Цены в рублях. Точную стоимость считаем под ваш макет, материал и тираж. После согласования она фиксируется в договоре и в конце не меняется.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Разделы прайса">
         <button class="tab" role="tab" id="t-cards" aria-controls="p-cards" aria-selected="true">Визитки и SRA3</button>
@@ -544,29 +721,6 @@ footer img{height:36px;width:auto}
     </div>
   </section>
 
-  <section id="digital" class="digital">
-    <div class="wrap">
-      <div class="dig-text">
-        <span class="brush m">Новое направление</span>
-        <img class="title-img" src="img/t-sites.webp" alt="Сайты и чат-боты" width="900" height="111">
-        <p>Вывеска приводит людей с улицы, а сайт и чат-бот — из интернета. Делаем их под задачу бизнеса и связываем с вашей рекламой.</p>
-        <ul class="dig-list">
-          <li><b class="sw-c"></b>Лендинги и сайты компаний</li>
-          <li><b class="sw-m"></b>Интернет-магазины</li>
-          <li><b class="sw-y"></b>Чат-боты и ИИ-ассистенты, которые отвечают клиентам 24/7</li>
-          <li><b class="sw-k"></b>Сайт гостевого дома с онлайн-бронированием к сезону</li>
-        </ul>
-        <a class="btn btn-main" href="#contacts">Обсудить проект</a>
-      </div>
-      <div class="dig-art">
-        <img class="shot wide" src="img/sites.webp" alt="Пример сайта для бизнеса" width="900" height="532">
-        <img class="shot" src="img/chatbot.webp" alt="Пример чат-бота для бизнеса" width="900" height="532">
-        <img class="shot" src="img/souvenirs.webp" alt="Сувениры с логотипом" width="900" height="537">
-        <img class="man" src="img/mascot-laptop.webp" alt="" aria-hidden="true">
-      </div>
-    </div>
-  </section>
-
   <section id="gallery" class="prices">
     <div class="wrap">
       <img class="splat-div" src="img/splat-cyan.webp" alt="" aria-hidden="true">
@@ -588,6 +742,84 @@ footer img{height:36px;width:auto}
     </div>
   </section>
 
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <div class="order-main">
+        <div class="sec-head">
+          <span class="brush m">Как заказать</span>
+          <img class="title-img" src="img/t-order.webp" alt="Расчёт вашего заказа" width="900" height="94">
+          <p>Четыре шага от заявки до готовой работы. На каждом вы знаете цену и дату.</p>
+        </div>
+        <div class="step-grid">
+          <div class="step"><span class="n">01</span><h3 class="cond">Присылаете задачу</h3><p>Звоните, пишете в Telegram-бот или на почту. Бот принимает заявки круглосуточно.</p></div>
+          <div class="step"><span class="n">02</span><h3 class="cond">Эскиз и смета</h3><p>Бесплатно показываем, как это будет выглядеть, и называем цену и срок.</p></div>
+          <div class="step"><span class="n">03</span><h3 class="cond">Договор</h3><p>Фиксируем цену и дату готовности. Предоплата 65%.</p></div>
+          <div class="step"><span class="n">04</span><h3 class="cond">Сдаём работу</h3><p>Сами сообщаем о готовности, вывески монтируем. Остаток оплачиваете после сдачи.</p></div>
+        </div>
+        <p class="need">Для печати укажите формат и тираж, для вывески пришлите размеры и фото фасада.</p>
+        <div class="order-cta">
+          <a class="btn btn-main" href="https://t.me/fourcolorsbot_bot?startapp" target="_blank" rel="noopener">Оформить заявку в Telegram</a>
+          <a class="btn btn-ghost" href="tel:+79175622333">Позвонить</a>
+          <span class="hint">Откроется наш каталог в Telegram: выберите услугу и отправьте заявку за пару минут.</span>
+        </div>
+      </div>
+      <img class="man" src="img/mascot-welcome.webp" alt="Мастер «4ЦВЕТА» приглашает обсудить заказ" width="351" height="640">
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="brush c">Вопросы и ответы</span>
+        <h2 class="cond">О чём спрашивают <span class="acc">перед заказом</span></h2>
+        <p>Собрали вопросы, которые чаще всего волнуют клиентов рекламных агентств, и ответили на них прямо.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Что будет, если вы сорвёте срок?</summary>
+          <div class="a"><p>Дату готовности мы записываем в договор. Если по какой-то причине не успеваем, предупреждаем заранее, до наступления срока, и согласуем новую дату. Узнавать о задержке в день сдачи вам не придётся.</p></div>
+        </details>
+        <details>
+          <summary>Цена в конце не вырастет?</summary>
+          <div class="a"><p>Нет. Когда вы согласовали макет и смету, стоимость фиксируется в договоре. Если по ходу работы вы захотите что-то добавить, сначала назовём цену доработки и сделаем её только с вашего согласия.</p></div>
+        </details>
+        <details>
+          <summary>А если будет брак или ошибка в тексте?</summary>
+          <div class="a"><p>Если ошибка наша, переделываем за свой счёт. Чтобы её не было, перед печатью присылаем макет на утверждение: проверьте текст, телефоны и цвета. В печать отправляем только то, что вы подтвердили.</p></div>
+        </details>
+        <details>
+          <summary>Можно сначала посмотреть, как это будет выглядеть?</summary>
+          <div class="a"><p>Да. Эскиз делаем бесплатно и до оплаты. Для вывески пришлите фото фасада и размеры, покажем, как она будет смотреться на вашем здании. Полноценный макет для печати делаем платно, его стоимость назовём заранее.</p></div>
+        </details>
+        <details>
+          <summary>Не пропадёте после оплаты?</summary>
+          <div class="a"><p>Наш Telegram-бот принимает заявки и вопросы круглосуточно, менеджер отвечает в рабочее время. О готовности заказа сообщаем сами, звонить и напоминать не нужно. Остаток оплаты вы вносите только после того, как приняли работу.</p></div>
+        </details>
+        <details>
+          <summary>Какая предоплата? Работаете по договору?</summary>
+          <div class="a"><p>Работаем по договору и выдаём чек. Юрлица могут платить безналом. Предоплата 65%, остаток после сдачи работы.</p></div>
+        </details>
+        <details>
+          <summary>Есть ли гарантия на вывески?</summary>
+          <div class="a"><p>Да, 6 месяцев на световые короба и объёмные буквы. Гарантия не распространяется на повреждения, полученные при эксплуатации, и на действия третьих лиц.</p></div>
+        </details>
+        <details>
+          <summary>Сколько стоит содержание ИИ-продавца после запуска?</summary>
+          <div class="a"><p>Разработку вы оплачиваете один раз. Каждый месяц оплачиваются только сервер и нейросеть, по факту использования. Сумма зависит от того, сколько клиентов пишет боту, и её мы посчитаем заранее под ваш бизнес.</p></div>
+        </details>
+        <details>
+          <summary>А если на сайте или в боте что-то перестанет работать?</summary>
+          <div class="a"><p>Если причина в нашей работе, исправляем бесплатно, по тому же правилу, что и для печати. Доработки и новые функции после сдачи обсуждаем отдельно и называем цену до начала работ.</p></div>
+        </details>
+        <details>
+          <summary>Вы работаете только в Феодосии?</summary>
+          <div class="a"><p>Вывески, печать и монтаж делаем по Восточному Крыму: Феодосия, Керчь, Судак, Кировский район. Сайты, ИИ-продавцов и мини-приложения делаем удалённо для бизнеса из любого города.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="about">
     <img class="peg" src="img/pegasus-white.webp" alt="" aria-hidden="true">
     <div class="wrap">
@@ -597,33 +829,14 @@ footer img{height:36px;width:auto}
         <h2 class="cond">Четыре цвета, из которых складывается любая картинка</h2>
         <p>Агентство «4ЦВЕТА» работает в Феодосии <strong>с 2017 года</strong>. Название — отсылка к четырём краскам полноцветной печати: голубой, пурпурной, жёлтой и чёрной. Из них рождается любое изображение, от визитки до баннера на фасаде.</p>
         <p>За эти годы мы сделали вывески, баннеры и полиграфию для магазинов, кафе, салонов красоты, гостиниц и мастеров <strong>по всему Восточному Крыму</strong>: в Феодосии, Керчи, Судаке и Кировском районе.</p>
-        <p>Световые короба и объёмные буквы изготавливаем <strong>в своей мастерской</strong>, поэтому сами отвечаем за качество и сроки. А теперь делаем и сайты с чат-ботами, чтобы вас было видно не только с улицы, но и в интернете.</p>
+        <p>Световые короба и объёмные буквы изготавливаем <strong>в своей мастерской</strong>, поэтому сами отвечаем за качество и сроки. А ещё делаем сайты, ИИ-продавцов и мини-приложения: вывеска приводит людей с улицы, а они принимают заявки из интернета круглосуточно.</p>
       </div>
       <div class="values">
         <div class="value"><b class="sw-c"></b><div><h3 class="cond">Под ключ</h3><p>Макет, печать, изготовление и монтаж в одном месте. Не нужно искать трёх подрядчиков.</p></div></div>
         <div class="value"><b class="sw-m"></b><div><h3 class="cond">Своя мастерская</h3><p>Световые короба и объёмные буквы делаем сами и контролируем каждый этап.</p></div></div>
-        <div class="value"><b class="sw-y"></b><div><h3 class="cond">Понятные цены</h3><p>Публикуем прайс и считаем стоимость до начала работ. Без сюрпризов в конце.</p></div></div>
+        <div class="value"><b class="sw-y"></b><div><h3 class="cond">Открытый прайс</h3><p>Цены опубликованы на сайте. Итоговую стоимость называем до начала работ и фиксируем в договоре.</p></div></div>
         <div class="value"><b class="sw-k"></b><div><h3 class="cond">От улицы до интернета</h3><p>Вывеска привлекает прохожих, сайт и чат-бот принимают заявки круглосуточно.</p></div></div>
       </div>
-    </div>
-  </section>
-
-  <section id="order" class="order">
-    <div class="wrap">
-      <div class="order-main">
-        <div class="sec-head">
-          <span class="brush m">Как заказать</span>
-          <img class="title-img" src="img/t-order.webp" alt="Расчёт вашего заказа" width="900" height="94">
-          <p>Сообщите, что нужно изготовить, и мы рассчитаем стоимость.</p>
-        </div>
-        <div class="step-grid">
-          <div class="step"><span class="n">01</span><h3 class="cond">Обсуждаем задачу</h3><p>Подбираем материал и формат.</p></div>
-          <div class="step"><span class="n">02</span><h3 class="cond">Согласуем заказ</h3><p>Уточняем макет, стоимость и сроки.</p></div>
-          <div class="step"><span class="n">03</span><h3 class="cond">Изготавливаем</h3><p>Сообщаем, когда заказ готов.</p></div>
-        </div>
-        <p class="need">Для печати укажите формат и тираж, для вывески пришлите размеры и фото фасада.</p>
-      </div>
-      <img class="man" src="img/mascot-welcome.webp" alt="Мастер «4ЦВЕТА» приглашает обсудить заказ" width="351" height="640">
     </div>
   </section>
 
@@ -632,15 +845,17 @@ footer img{height:36px;width:auto}
       <img class="splat-div" src="img/splat-yellow.webp" alt="" aria-hidden="true">
       <div class="sec-head">
         <span class="brush c">Контакты</span>
-        <h2 class="cond">Позвоните <span class="acc">или напишите</span></h2>
+        <h2 class="cond">Получите <span class="acc">бесплатный эскиз</span></h2>
+        <p>Пришлите фото фасада и размеры. Покажем, как будет выглядеть вывеска, и назовём цену и срок. До оплаты и без обязательств.</p>
       </div>
       <div class="contact-grid">
         <div class="phone-card">
           <img class="card-splat" src="img/splat-magenta.webp" alt="" aria-hidden="true">
           <h3 class="cond">Расскажите о задаче</h3>
-          <p>Для печати укажите формат и тираж, для вывески пришлите размеры и фото фасада. Посчитаем стоимость и сроки.</p>
+          <p>Для печати укажите формат и тираж, для вывески пришлите размеры и фото фасада, для сайта или бота опишите свой бизнес в двух словах.</p>
+          <a class="btn btn-main" href="https://t.me/fourcolorsbot_bot?startapp" target="_blank" rel="noopener">Оставить заявку в Telegram</a>
           <a class="phone" href="tel:+79175622333">+7 917 562-23-33</a>
-          <button class="btn btn-main" type="button" data-copy="+7 917 562-23-33">Скопировать номер</button>
+          <button class="btn btn-ghost" type="button" data-copy="+7 917 562-23-33">Скопировать номер</button>
           <p>Феодосия, Галерейная ул., 15</p>
         </div>
         <div class="clist">
