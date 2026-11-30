@@ -369,7 +369,17 @@ footer{border-top:1px solid var(--line);padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;font-weight:600}
 footer img{height:36px;width:auto}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* карточки: при наведении приподнимаются, по рамке бежит цветной перелив 4 цветов (как у svc/cat) */
+.pain,.prod,.guar,.step{position:relative;isolation:isolate;transition:transform .35s ease,box-shadow .35s ease}
+.pain::before,.prod::before,.guar::before,.step::before,.faq-list details::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;background:var(--grad);background-size:200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:2}
+.pain:hover,.prod:hover,.guar:hover,.step:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(0,0,0,.8)}
+.pain:hover::before,.prod:hover::before,.guar:hover::before,.step:hover::before,.faq-list details:hover::before{opacity:1;animation:sweep 2s linear infinite}
+.faq-list details{position:relative}
+/* появление при прокрутке: класс .rv ставит скрипт, без JS всё видно сразу */
+.rv{opacity:0;transform:translateY(28px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1033,6 +1043,27 @@ footer img{height:36px;width:auto}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel)}else{sel()}
     });
   });
+
+  // Плашки выезжают снизу при прокрутке, соседние — с небольшой задержкой друг за другом.
+  // После появления класс снимается, чтобы эффект наведения работал без задержки.
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var RV='.svc,.pain,.prod,.guar,.step,.cat,.fact,.faq-list details,.panel,.contact-card,.phone-card';
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add('in');
+      var d=parseFloat(el.style.getPropertyValue('--d'))||0;
+      setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--d')},800+d*1000);
+    })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    function arm(root){(root||document).querySelectorAll(RV).forEach(function(el){
+      if(el.dataset.rv)return;el.dataset.rv='1';
+      var r=el.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0)return; // уже на экране — не прячем
+      var sib=[].filter.call(el.parentNode.children,function(x){return x.matches(RV)});
+      el.style.setProperty('--d',(Math.min(sib.indexOf(el),5)*0.09)+'s');
+      el.classList.add('rv');io.observe(el);
+    })}
+    arm();
+    // плитки галереи рисуются скриптом — подхватываем и их
+    new MutationObserver(function(){arm()}).observe(document.body,{childList:true,subtree:true});
+  }
 })();
 </script>
 
